@@ -59,11 +59,15 @@ export function Navbar() {
 
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className="hidden sm:grid" />
+          <ThemeToggle
+            className={`hidden sm:grid ${scrolled ? "" : "border-on-hero/25 text-on-hero"}`}
+          />
           <a
             href={`tel:${SALON.phoneDial}`}
             aria-label="Call the salon"
-            className="grid h-10 w-10 place-items-center rounded-full border border-border/70 transition-colors hover:border-accent hover:text-accent lg:hidden"
+            className={`grid h-10 w-10 place-items-center rounded-full border transition-colors hover:border-accent hover:text-accent lg:hidden ${
+              scrolled ? "border-border/70" : "border-on-hero/25 text-on-hero"
+            }`}
           >
             <Phone className="h-4 w-4" />
           </a>
@@ -77,11 +81,14 @@ export function Navbar() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="grid h-10 w-10 place-items-center rounded-full border border-border/70 xl:hidden"
+            className={`grid h-10 w-10 place-items-center rounded-full border xl:hidden ${
+              scrolled ? "border-border/70" : "border-on-hero/25 text-on-hero"
+            }`}
           >
             <Menu className="h-4 w-4" />
           </button>
         </div>
+
       </nav>
 
       <AnimatePresence>
