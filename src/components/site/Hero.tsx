@@ -52,7 +52,7 @@ export function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
-    <section id="home" ref={ref} className="relative min-h-[100svh] overflow-hidden bg-ink">
+    <section id="home" ref={ref} className="relative overflow-hidden bg-ink lg:min-h-[100svh]">
       <motion.div style={{ y, scale }} className="absolute inset-0">
         <img
           src={heroSalon}
@@ -66,7 +66,7 @@ export function Hero() {
 
       <motion.div
         style={{ opacity: fade }}
-        className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-5 pt-24 pb-32 lg:px-8"
+        className="relative mx-auto flex min-h-[84svh] max-w-7xl flex-col justify-center px-5 pt-28 pb-8 lg:min-h-[100svh] lg:px-8 lg:pb-32"
       >
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -136,7 +136,7 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-10 lg:px-8">
+      <div className="relative z-10 px-5 pb-14 lg:absolute lg:inset-x-0 lg:bottom-0 lg:px-8 lg:pb-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[
             {
