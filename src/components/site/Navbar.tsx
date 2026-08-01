@@ -33,7 +33,9 @@ export function Navbar() {
           <span className="grid h-10 w-10 place-items-center rounded-full border border-accent/60 bg-accent/10">
             <span className="font-display text-lg leading-none text-accent">B</span>
           </span>
-          <span className="font-display text-lg tracking-wide sm:text-xl">
+          <span
+            className={`font-display text-lg tracking-wide sm:text-xl ${scrolled ? "" : "text-on-hero"}`}
+          >
             B<span className="gold-text">Bounce</span>
           </span>
         </a>
@@ -43,13 +45,18 @@ export function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="relative rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className={`relative rounded-full px-3 py-2 text-sm transition-colors ${
+                  scrolled
+                    ? "text-muted-foreground hover:text-foreground"
+                    : "text-on-hero/75 hover:text-on-hero"
+                }`}
               >
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
+
 
         <div className="flex items-center gap-2">
           <ThemeToggle className="hidden sm:grid" />
