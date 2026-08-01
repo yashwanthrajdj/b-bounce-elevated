@@ -21,7 +21,7 @@ export function Booking() {
     handleSubmit,
     formState: { errors, isSubmitSuccessful },
   } = useForm<BookingForm>({
-    defaultValues: { service: SERVICE_NAMES[0] },
+    defaultValues: { service: SERVICE_NAMES[0] ?? "Hair Cut" },
   });
 
   const onSubmit = (data: BookingForm) => {
