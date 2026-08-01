@@ -90,9 +90,6 @@ function Index() {
       <LoadingScreen />
       <Navbar />
       <main>
-        <h1 className="sr-only">
-          B Bounce Unisex Salon — best hair and beauty salon in Malur, Karnataka
-        </h1>
         <Hero />
         <WhyUs />
         <Services />
