@@ -7,7 +7,10 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     tanstackStart({
-      server: { entry: './src/server.ts' },
+      server: {
+        preset: 'vercel',
+        entry: './src/server.ts'
+      },
     }),
     viteReact(),
     tailwindcss(),
